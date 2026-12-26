@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+        body { background: #f8fafc; color: #0f172a; display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+        .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; width: 100%; max-width: 380px; }
+        h1 { font-size: 20px; margin-bottom: 16px; }
+        form { display: flex; gap: 8px; }
+        input { flex: 1; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
+        input:focus { border-color: #2563eb; }
+        button { padding: 10px 16px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+        .box { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+        .temp { font-size: 40px; font-weight: 700; margin: 4px 0; }
+        .meta { color: #475569; font-size: 14px; }
+        .err { margin-top: 16px; color: #dc2626; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Weather</h1>
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city..." required>
+            <button type="submit">Check</button>
+        </form>
+
+        {% if weather %}
+            {% if weather.error %}
+                <p class="err">{{ weather.error }}</p>
+            {% else %}
+                <div class="box">
+                    <h2>{{ weather.city }}</h2>
+                    <div class="temp">{{ weather.temp }}°C</div>
+                    <p class="meta">{{ weather.condition }} · Humidity {{ weather.humidity }}%</p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
