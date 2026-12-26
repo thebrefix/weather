@@ -8,6 +8,7 @@ A simple weather app built with Python and Flask using the OpenWeather API. It w
 ## Features
 
 - Check real-time temperature, humidity, and weather condition for any city
+- Detect weather automatically using your current location
 - Clean web interface deployed on Vercel
 - Lightweight CLI tool (`weather.py`)
 
@@ -18,7 +19,7 @@ A simple weather app built with Python and Flask using the OpenWeather API. It w
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/thebrefix/weather.git
+   git clone [https://github.com/thebrefix/weather.git](https://github.com/thebrefix/weather.git)
    cd weather
    ```
 
