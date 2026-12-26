@@ -4,26 +4,25 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-URL = "https://api.openweathermap.org/data/2.5/weather"
+API_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 
-def get_weather(city):
-    key = os.getenv("OPENWEATHER_API_KEY")
-    if not key:
+def _fetch_weather(params):
+    api_key = os.getenv("OPENWEATHER_API_KEY")
+    if not api_key:
         return {"error": "API key missing in .env"}
 
-    city = city.strip()
-    if not city:
-        return {"error": "Enter a city name"}
+    params["appid"] = api_key
+    params["units"] = "metric"
 
     try:
-        res = requests.get(URL, params={"q": city, "appid": key, "units": "metric"}, timeout=10)
-        data = res.json()
+        response = requests.get(API_URL, params=params, timeout=10)
+        data = response.json()
     except (requests.RequestException, ValueError):
-        return {"error": "Network error"}
+        return {"error": "Network error. Please try again."}
 
-    if res.status_code != 200:
-        return {"error": data.get("message", "Could not fetch weather")}
+    if response.status_code != 200:
+        return {"error": data.get("message", "Could not fetch weather.").capitalize()}
 
     return {
         "city": data["name"],
@@ -33,10 +32,29 @@ def get_weather(city):
     }
 
 
+def get_weather(city):
+    city = city.strip()
+    if not city:
+        return {"error": "Please enter a city name."}
+    return _fetch_weather({"q": city})
+
+
+def get_weather_by_coords(lat, lon):
+    try:
+        lat_val = float(lat)
+        lon_val = float(lon)
+    except (TypeError, ValueError):
+        return {"error": "Invalid location coordinates."}
+    return _fetch_weather({"lat": lat_val, "lon": lon_val})
+
+
 if __name__ == "__main__":
     city = input("City name: ")
-    w = get_weather(city)
-    if "error" in w:
-        print("Error:", w["error"])
+    result = get_weather(city)
+    if "error" in result:
+        print(result["error"])
     else:
-        print(f"{w['city']} | {w['temp']}°C | Humidity: {w['humidity']}% | {w['condition']}")
+        print(
+            f"{result['city']} | {result['temp']}°C | "
+            f"Humidity: {result['humidity']}% | {result['condition']}"
+        )
