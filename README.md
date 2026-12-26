@@ -19,7 +19,7 @@ A simple weather app built with Python and Flask using the OpenWeather API. It w
 1. Clone the repository:
 
    ```bash
-   git clone [https://github.com/thebrefix/weather.git](https://github.com/thebrefix/weather.git)
+   git clone [https://github.com/thebrefix/weather.git]
    cd weather
    ```
 
